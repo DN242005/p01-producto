@@ -17,7 +17,7 @@ Versiones usadas en la verificación local: Temurin JDK 11.0.30, Maven 3.9.16, G
 ## Clonar, compilar y probar
 
 ```powershell
-git clone <URL-del-repositorio>
+git clone https://github.com/DN242005/p01-producto.git
 cd p01-producto
 mvn clean test
 ```
