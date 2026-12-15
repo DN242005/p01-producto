@@ -12,7 +12,7 @@ Proyecto Maven sencillo para modelar un producto con código, nombre, precio y e
 
 El proyecto compila con `--release 11`. En VS Code, selecciona un JDK 11 desde **Java: Configure Java Runtime**. Las extensiones recomendadas están declaradas en `.vscode/extensions.json`.
 
-Versiones usadas en la verificación local: Temurin JDK 11.0.30, Maven 3.9.16, Git 2.53.0, Docker CLI 29.2.1 y VS Code 1.149.0. El motor de Docker no estaba iniciado al verificar; la ejecución documentada con Docker requiere Docker Desktop activo.
+Versiones usadas en la verificación local: Temurin JDK 11.0.30, Maven 3.9.16, Git 2.53.0, Docker Desktop 4.63.0 con Docker Engine/CLI 29.2.1 y VS Code 1.149.0.
 
 ## Clonar, compilar y probar
 
@@ -34,11 +34,14 @@ mvn -version
 mvn clean test
 ```
 
-También se pueden ejecutar las pruebas con Docker (Docker Desktop debe estar iniciado):
+También se pueden ejecutar las pruebas dentro de Docker (inicia Docker Desktop antes):
 
 ```powershell
-docker build -t p01-producto .
+docker build -t p01-producto:latest .
+docker run --rm p01-producto:latest
 ```
+
+El segundo comando ejecuta `mvn clean test` dentro del contenedor. La primera compilación descarga la imagen base de Maven y puede tardar varios minutos.
 
 ## Modelo y validaciones
 
